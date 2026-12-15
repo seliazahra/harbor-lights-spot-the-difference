@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor Lights — Spot the Difference</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>Harbor Lights</h1>
+        <p id="level-name">Spot the difference</p>
+      </div>
+    </div>
+    <div class="hud-stats" role="status" aria-live="polite">
+      <div class="stat stat-remaining">
+        <span class="stat-value" id="remaining">5</span>
+        <span class="stat-label">differences left</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="timer">3:00</span>
+        <span class="stat-label">time</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="score">0</span>
+        <span class="stat-label">score</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="streak">×1</span>
+        <span class="stat-label">streak</span>
+      </div>
+    </div>
+    <div class="hud-actions">
+      <button id="hint-btn" type="button" title="Hint (H)">💡 Hint <span id="hints-left">3</span></button>
+      <button id="pause-btn" type="button" title="Pause (P)">⏸</button>
+      <button id="restart-btn" type="button" title="Restart level (R)">↻</button>
+      <button id="mute-btn" type="button" title="Sound on/off (M)">🔊</button>
+    </div>
+  </header>
+
+  <div id="timer-track" aria-hidden="true"><div id="timer-fill"></div></div>
+  <div id="progress-row">
+    <div id="found-dots" aria-hidden="true"></div>
+    <p id="message" role="status" aria-live="polite">Find every change hiding in the right-hand picture.</p>
+  </div>
+
+  <main id="stage">
+    <figure class="panel" id="panel-left">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-scene" id="scene-left"></span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-left" width="600" height="450" aria-label="Original picture"></canvas>
+      </div>
+    </figure>
+    <figure class="panel" id="panel-right">
+      <figcaption><span class="panel-tag tag-alt">Spot the changes</span><span class="panel-scene" id="scene-right"></span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-right" width="600" height="450" aria-label="Changed picture: click a difference"></canvas>
+      </div>
+    </figure>
+
+    <section id="overlay" hidden>
+      <div class="overlay-card">
+        <p class="overlay-kicker" id="overlay-kicker">A quiet little hunt</p>
+        <h2 id="overlay-title">Harbor Lights</h2>
+        <p id="overlay-text"></p>
+        <div id="level-cards"></div>
+        <div class="overlay-buttons">
+          <button id="overlay-main-btn" type="button">Start hunting</button>
+          <button id="overlay-alt-btn" type="button" hidden>Back to menu</button>
+        </div>
+        <p class="controls-help">
+          Click either picture to mark a difference · Arrow keys / WASD move the ring, Enter marks ·
+          H hint · P pause · R restart · A wrong click costs 5 seconds
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="foot">
+    <span>Four hand-drawn scenes, drawn live in your browser — no two hunts feel the same.</span>
+    <span id="foot-level"></span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
